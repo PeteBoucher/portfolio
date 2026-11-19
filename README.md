@@ -22,3 +22,7 @@ To add a project, append an entry with `name`, `path`, `repo` (or `null`), `visi
 ```sh
 python3 -m http.server 8000
 ```
+
+## Monthly auto-refresh
+
+`scripts/refresh.sh` runs `update.py` and commits and pushes `projects.json` if it changed. A launchd agent on Pete's Mac (`~/Library/LaunchAgents/com.peteboucher.portfolio-refresh.plist`) runs it at 09:00 on the 1st of each month (or on next wake). Logs go to `~/Library/Logs/portfolio-refresh.log`. Coverage is not refreshed automatically.
