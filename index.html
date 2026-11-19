@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe Coding Portfolio</title>
+<meta name="description" content="Current vibe coding projects: start date, status, activity and test coverage.">
+<style>
+  :root {
+    --bg: #fbfbf9; --surface: #ffffff; --text: #1c1c1a; --muted: #6b6b66; --line: #e6e5e0;
+    --accent: #2f6fdb; --active: #1f8a4c; --paused: #b7791f; --dormant: #8a8a85; --proto: #7a5af5;
+    --bar-bg: #ecebe6; --good: #1f8a4c; --ok: #b7791f; --bad: #c4453a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --surface: #1c1c1b; --text: #ecebe6; --muted: #9a9a94; --line: #2c2c2a;
+      --accent: #7aa7f0; --active: #4cc283; --paused: #e0a64a; --dormant: #85857f; --proto: #a891ff;
+      --bar-bg: #2c2c2a; --good: #4cc283; --ok: #e0a64a; --bad: #ec7265;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 28px; letter-spacing: -0.01em; margin: 0 0 4px; }
+  .lede { color: var(--muted); margin: 0 0 32px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 32px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 13px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap; }
+  th[aria-sort="ascending"]::after { content: " ▲"; }
+  th[aria-sort="descending"]::after { content: " ▼"; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .name { font-weight: 600; }
+  .name a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .name a:hover { border-color: var(--accent); color: var(--accent); }
+  .vis { font-size: 11px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+  .desc { color: var(--muted); font-size: 13px; margin-top: 2px; max-width: 46ch; }
+  .upstream { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .upstream a { color: var(--accent); }
+  .tags { margin-top: 6px; display: flex; gap: 4px; flex-wrap: wrap; }
+  .tags span { font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; color: var(--muted); }
+
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .s-active { color: var(--active); } .s-paused { color: var(--paused); }
+  .s-dormant { color: var(--dormant); } .s-prototype { color: var(--proto); }
+  .sub { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+  .spark { display: block; }
+  .spark rect { fill: var(--accent); }
+  .spark rect.zero { fill: var(--line); }
+
+  .cov { min-width: 120px; }
+  .bar { height: 6px; background: var(--bar-bg); border-radius: 3px; overflow: hidden; margin: 4px 0; }
+  .bar i { display: block; height: 100%; border-radius: 3px; }
+  .note { color: var(--muted); font-size: 12px; }
+
+  footer { color: var(--muted); font-size: 13px; margin-top: 24px; }
+  footer dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0 0; }
+  footer dt { font-weight: 600; }
+  footer dd { margin: 0; }
+
+  @media (max-width: 760px) {
+    main { padding-top: 32px; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    tr:last-child { border-bottom: 0; }
+    td { border: 0; padding: 6px 16px; }
+    td[data-label]::before { content: attr(data-label); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .desc { max-width: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vibe Coding Portfolio</h1>
+  <p class="lede">What we're building with AI pair programming, and how healthy each project is.</p>
+
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <table>
+    <thead>
+      <tr>
+        <th data-key="name">Project</th>
+        <th data-key="started">Started</th>
+        <th data-key="status">Status</th>
+        <th data-key="commits_30d">Activity (12 wks)</th>
+        <th data-key="coverage">Test coverage</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <footer>
+    <div id="updated"></div>
+    <dl>
+      <dt class="s-active">Active</dt><dd>Commit in the last 30 days</dd>
+      <dt class="s-paused">Paused</dt><dd>Last commit 1–6 months ago</dd>
+      <dt class="s-dormant">Dormant</dt><dd>No commits for over 6 months</dd>
+      <dt class="s-prototype">Prototype</dt><dd>One or two commits, not picked up since</dd>
+    </dl>
+  </footer>
+</main>
+
+<script>
+const STATUS_ORDER = { active: 0, paused: 1, prototype: 2, dormant: 3 };
+const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function ago(iso) {
+  const days = Math.round((Date.now() - new Date(iso + "T00:00:00")) / 864e5);
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  if (days < 60) return `${days} days ago`;
+  return `${Math.round(days / 30)} months ago`;
+}
+
+function sparkline(weekly) {
+  const w = 120, h = 28, gap = 2, n = weekly.length, bw = (w - gap * (n - 1)) / n;
+  const max = Math.max(...weekly, 1);
+  const bars = weekly.map((v, i) => {
+    const bh = v ? Math.max(3, (v / max) * h) : 2;
+    return `<rect class="${v ? "" : "zero"}" x="${i * (bw + gap)}" y="${h - bh}" width="${bw}" height="${bh}" rx="1"><title>${v} commit${v === 1 ? "" : "s"}</title></rect>`;
+  }).join("");
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Weekly commits: ${weekly.join(", ")}">${bars}</svg>`;
+}
+
+function coverageCell(c) {
+  if (c.pct == null) return `<span class="note">${esc(c.note || "Not measured")}</span>`;
+  const colour = c.pct >= 75 ? "var(--good)" : c.pct >= 50 ? "var(--ok)" : "var(--bad)";
+  return `<b>${c.pct}%</b>${c.note ? "*" : ""}
+    <div class="bar"><i style="width:${c.pct}%;background:${colour}"></i></div>
+    <div class="note">${c.tests} tests${c.note ? ` · ${esc(c.note)}` : ""}</div>`;
+}
+
+function row(p) {
+  const name = p.repo ? `<a href="${esc(p.repo)}">${esc(p.name)}</a>` : esc(p.name);
+  const vis = p.visibility !== "public" ? `<span class="vis">${esc(p.visibility)}</span>` : "";
+  const upstream = p.upstream
+    ? `<div class="upstream">Fork of <a href="${esc(p.upstream.url)}">${esc(p.upstream.author)}'s original</a></div>`
+    : "";
+  return `<tr>
+    <td><div class="name">${name}${vis}</div>
+      <div class="desc">${esc(p.description)}</div>${upstream}
+      <div class="tags">${p.stack.map(t => `<span>${esc(t)}</span>`).join("")}</div></td>
+    <td class="num" data-label="Started">${fmtDate(p.started)}</td>
+    <td data-label="Status"><span class="pill s-${p.status}">${p.status[0].toUpperCase() + p.status.slice(1)}</span>
+      <div class="sub">Last commit ${ago(p.last_commit)}</div></td>
+    <td data-label="Activity (12 wks)">${sparkline(p.weekly)}
+      <div class="sub">${p.commits_30d} in 30 days · ${p.commits_total} total</div></td>
+    <td class="cov" data-label="Test coverage">${coverageCell(p.coverage)}</td>
+  </tr>`;
+}
+
+function stats(projects) {
+  const measured = projects.filter(p => p.coverage.pct != null);
+  const active = projects.filter(p => p.status === "active").length;
+  const commits = projects.reduce((s, p) => s + p.commits_30d, 0);
+  const tests = projects.reduce((s, p) => s + (p.coverage.pct != null ? p.coverage.tests : 0), 0);
+  const median = (() => {
+    const v = measured.map(p => p.coverage.pct).sort((a, b) => a - b);
+    return v.length ? v[Math.floor((v.length - 1) / 2)] : 0;
+  })();
+  return [
+    [projects.length, "projects"],
+    [active, "active right now"],
+    [commits, "commits in 30 days"],
+    [tests.toLocaleString(), "tests in measured suites"],
+    [`${median}%`, `median coverage (${measured.length} measured)`],
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+
+const sorters = {
+  name: p => p.name.toLowerCase(),
+  started: p => p.started,
+  status: p => STATUS_ORDER[p.status] * 1e4 - p.commits_30d,
+  commits_30d: p => p.commits_30d,
+  coverage: p => p.coverage.pct ?? -1,
+};
+
+let projects = [], sort = { key: "status", dir: 1 };
+
+function render() {
+  const key = sorters[sort.key];
+  const sorted = [...projects].sort((a, b) => (key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0) * sort.dir);
+  document.getElementById("rows").innerHTML = sorted.map(row).join("");
+  document.querySelectorAll("th").forEach(th => {
+    th.setAttribute("aria-sort", th.dataset.key === sort.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
+  });
+}
+
+document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+  const k = th.dataset.key;
+  sort = { key: k, dir: sort.key === k ? -sort.dir : (k === "name" || k === "status" ? 1 : -1) };
+  render();
+}));
+
+fetch("projects.json")
+  .then(r => r.json())
+  .then(data => {
+    projects = data.projects;
+    document.getElementById("stats").innerHTML = stats(projects);
+    document.getElementById("updated").textContent =
+      `Activity refreshed ${fmtDate(data.updated)}. Coverage is line coverage from each project's test suite; * marks a caveat.`;
+    render();
+  });
+</script>
+</body>
+</html>
