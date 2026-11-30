@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-19",
+  "updated": "2026-11-30",
   "projects": [
     {
       "name": "Jobhunter",
@@ -18,12 +18,10 @@
         "measured": "2026-11-19"
       },
       "started": "2026-02-09",
-      "last_commit": "2026-11-19",
-      "commits_total": 297,
-      "commits_30d": 25,
+      "last_commit": "2026-11-30",
+      "commits_total": 299,
+      "commits_30d": 22,
       "weekly": [
-        4,
-        3,
         5,
         6,
         1,
@@ -33,7 +31,9 @@
         0,
         15,
         1,
-        4
+        4,
+        0,
+        2
       ],
       "status": "active"
     },
@@ -55,9 +55,9 @@
         "note": "Only modules loaded by tests are counted"
       },
       "started": "2026-11-17",
-      "last_commit": "2026-11-19",
-      "commits_total": 46,
-      "commits_30d": 46,
+      "last_commit": "2026-11-27",
+      "commits_total": 110,
+      "commits_30d": 110,
       "weekly": [
         0,
         0,
@@ -68,9 +68,9 @@
         0,
         0,
         0,
-        0,
-        0,
-        46
+        74,
+        36,
+        0
       ],
       "status": "active"
     },
@@ -90,12 +90,10 @@
         "measured": "2026-11-19"
       },
       "started": "2026-02-05",
-      "last_commit": "2026-11-17",
-      "commits_total": 125,
-      "commits_30d": 57,
+      "last_commit": "2026-11-26",
+      "commits_total": 136,
+      "commits_30d": 53,
       "weekly": [
-        0,
-        0,
         0,
         0,
         0,
@@ -105,7 +103,9 @@
         15,
         24,
         15,
-        3
+        3,
+        11,
+        0
       ],
       "status": "active",
       "started_override": "2026-02-05"
@@ -127,12 +127,10 @@
         "measured": "2026-11-19"
       },
       "started": "2026-06-26",
-      "last_commit": "2026-11-13",
-      "commits_total": 154,
-      "commits_30d": 8,
+      "last_commit": "2026-11-23",
+      "commits_total": 157,
+      "commits_30d": 11,
       "weekly": [
-        2,
-        5,
         2,
         8,
         3,
@@ -142,6 +140,8 @@
         0,
         0,
         8,
+        0,
+        3,
         0
       ],
       "status": "active"
