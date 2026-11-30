@@ -1,6 +1,6 @@
 #!/bin/bash
 # Refresh git-derived stats in projects.json, then commit and push if anything changed.
-# Run monthly by ~/Library/LaunchAgents/com.peteboucher.portfolio-refresh.plist.
+# Run weekly (Mondays 09:00) by ~/Library/LaunchAgents/com.peteboucher.portfolio-refresh.plist.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

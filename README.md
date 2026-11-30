@@ -10,11 +10,11 @@ A GitHub Pages site listing our current vibe coding projects with start date, st
 - `projects.json` holds one entry per project. Some fields are written by the update script, the rest are maintained by hand (see below).
 - `scripts/update.py` recomputes the git-derived fields from local checkouts under `~/projects`.
 - `scripts/refresh.sh` runs `update.py`, then commits and pushes `projects.json` if anything changed.
-- `scripts/com.peteboucher.portfolio-refresh.plist` is a copy of the launchd job that runs `refresh.sh` monthly.
+- `scripts/com.peteboucher.portfolio-refresh.plist` is a copy of the launchd job that runs `refresh.sh` weekly.
 
 ## What's automatic and what isn't
 
-| Updated automatically each month | Needs a human |
+| Updated automatically each week | Needs a human |
 |---|---|
 | Start date, last commit, status | Test coverage figures |
 | Commits in last 30 days, total commits | Adding or removing projects |
@@ -29,9 +29,9 @@ Computed by `update.py` from the last commit date:
 - **Dormant**: no commits for over 6 months
 - **Prototype**: only one or two commits and not active
 
-## Monthly auto-refresh
+## Weekly auto-refresh
 
-A launchd agent on Pete's Mac runs `scripts/refresh.sh` at 09:00 on the 1st of each month. If the Mac is asleep, it runs on next wake. If it's off all month, nothing happens, so check the "Activity refreshed" date at the bottom of the live page.
+A launchd agent on Pete's Mac runs `scripts/refresh.sh` at 09:00 every Monday. If the Mac is asleep, it runs on next wake. If it's off at that time, that week's run is skipped, so check the "Activity refreshed" date at the bottom of the live page.
 
 It needs the project checkouts at `~/projects/<path>` and working SSH push access to GitHub.
 

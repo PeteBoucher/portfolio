@@ -16,7 +16,7 @@
   </dict>
   <key>StartCalendarInterval</key>
   <dict>
-    <key>Day</key>
+    <key>Weekday</key>
     <integer>1</integer>
     <key>Hour</key>
     <integer>9</integer>
