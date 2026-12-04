@@ -73,6 +73,7 @@ Nothing re-measures coverage for you. Every so often, re-run each project's suit
 | home-auto | `uv run --no-project --python .venv/bin/python --with coverage,pytest python -m coverage run --source=. --omit='*/.venv/*,tests/*' -m pytest -q && uv run --no-project --with coverage python -m coverage report` |
 | agentify-toolkit | same as home-auto but `--python 3.13 --with-editable .` and `--source=src` (the 3.10 venv can't parse `agent.py`) |
 | minemap | `npm i --no-save @vitest/coverage-v8@<vitest version>` then `npx vitest run --coverage` |
+| minecraft-companion (`minecraft-agent`) | `uv run --with coverage python -m coverage run --source=brain -m pytest -q && uv run --with coverage python -m coverage report` (Python brain only) |
 | jobhunter-ai | Broken: tests import `src.…`, which no longer exists |
 
 Known caveats, also shown on the page via `note`:
